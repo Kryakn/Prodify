@@ -1,0 +1,101 @@
+{
+  "project_name": "ProdiFY",
+  "domain": "Productivity SaaS / Task Management",
+  "theme": "Light (with Dark Mode toggle)",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "emotion_and_vibe": "Focused, objective, high-clarity, tactile interactions. Designed to feel like a premium command center.",
+  "colors": {
+    "light": {
+      "background": "#F4F4F5",
+      "surface": "#FFFFFF",
+      "text_primary": "#09090B",
+      "text_secondary": "#52525B",
+      "border": "#E4E4E7",
+      "primary": "#18181B",
+      "primary_foreground": "#FAFAFA"
+    },
+    "dark": {
+      "background": "#09090B",
+      "surface": "#18181B",
+      "text_primary": "#FAFAFA",
+      "text_secondary": "#A1A1AA",
+      "border": "#27272A",
+      "primary": "#FAFAFA",
+      "primary_foreground": "#18181B"
+    },
+    "accents": {
+      "priority_high": "#EF4444",
+      "priority_medium": "#F59E0B",
+      "priority_low": "#10B981",
+      "progress": "#3B82F6"
+    }
+  },
+  "typography": {
+    "headings": {
+      "family": "Outfit",
+      "weights": ["400", "500", "600", "700"],
+      "strategy": "Tight letter spacing (tracking-tight), high contrast. No generic sans."
+    },
+    "body": {
+      "family": "Figtree",
+      "weights": ["400", "500"],
+      "strategy": "High legibility, loose line height (leading-relaxed) for descriptions."
+    },
+    "sizes": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl",
+      "h3": "text-xl sm:text-2xl",
+      "h4": "text-lg sm:text-xl",
+      "body": "text-sm sm:text-base",
+      "labels": "text-xs tracking-[0.2em] uppercase"
+    }
+  },
+  "layout_and_spacing": {
+    "strategy": "The 'Control Room' Grid (For Dashboards). Tight gaps (gap-4 or gap-6) between columns, but generous internal padding (p-6) inside task cards to prevent text collision.",
+    "board": "Horizontal scrolling container (flex overflow-x-auto) with fixed-width columns (w-80 or w-96). Use h-[calc(100vh-theme(spacing.24))] or similar for the board height so it scrolls internally.",
+    "mobile_behavior": "Columns stack vertically or swipe horizontally via snap-x."
+  },
+  "surface_strategies": {
+    "header": "Glassmorphism (Crystal) - backdrop-blur-xl bg-white/70 (Light) or bg-black/60 (Dark) with 1px delicate inner stroke (border-b border-border/40). Must remain fixed/sticky.",
+    "kanban_columns": "Flat, slightly darker/lighter than background to create a 'trench' effect. Light mode: bg-zinc-100. Dark mode: bg-zinc-900. No borders.",
+    "task_cards": "Neumorphism (Tactile) - Solid background (bg-white / bg-zinc-800) matching parent context, 1px subtle border (border-black/5 or border-white/5), soft ambient shadow (shadow-sm). On hover: -translate-y-1, shadow-md, ring-1 ring-border."
+  },
+  "components": {
+    "buttons": "Shadcn based. Solid monochrome for primary actions. Ghost/outline for secondary. Add 'data-testid' to all.",
+    "inputs": "Shadcn Input. Focus states must have ring-2 with high contrast (ring-zinc-900 dark:ring-zinc-100).",
+    "badges": "Used for Priority, Status, and Tags. Use subtle backgrounds (e.g., bg-red-100 text-red-700) instead of solid saturated colors for better readability.",
+    "avatar": "Shadcn Avatar for user assignment.",
+    "progress": "Shadcn Progress component. Use a vibrant accent like blue or green to stand out from the monochrome base."
+  },
+  "motion_and_interactions": {
+    "drag_and_drop": "Smooth dragging with dnd-kit or @hello-pangea/dnd. Grabbed card should scale slightly (scale-105), increase shadow (shadow-xl), and tilt slightly (rotate-2) for tactile feedback.",
+    "hover": "All interactive elements must change state. Buttons: opacity or subtle bg shift. Cards: lift and shadow.",
+    "page_load": "Staggered fade-up for Kanban columns."
+  },
+  "icons_and_assets": {
+    "icons_library": "lucide-react",
+    "strategy": "Use purely structural icons. Keep stroke-width at 1.5 for a premium, lightweight feel."
+  },
+  "testing": {
+    "attributes": "All interactive and key informational elements MUST include a data-testid attribute. Format: kebab-case, role-based. Examples: data-testid='add-task-button', data-testid='kanban-column-todo', data-testid='theme-toggle'."
+  },
+  "image_urls": {
+    "avatars": [
+      { "url": "https://images.unsplash.com/photo-1576558656222-ba66febe3dec?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NTU3NDc2NXww&ixlib=rb-4.1.0&q=85", "description": "man wearing grey jacket - assign to sample user 1" },
+      { "url": "https://images.unsplash.com/photo-1672685667592-0392f458f46f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NTU3NDc2NXww&ixlib=rb-4.1.0&q=85", "description": "a man in a black hoodie - assign to sample user 2" },
+      { "url": "https://images.unsplash.com/photo-1762522926157-bcc04bf0b10a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NTU3NDc2NXww&ixlib=rb-4.1.0&q=85", "description": "Man in white shirt smiling - assign to sample user 3" },
+      { "url": "https://images.unsplash.com/photo-1769636929388-99eff95d3bf1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NTU3NDc2NXww&ixlib=rb-4.1.0&q=85", "description": "Young woman with short black hair - assign to sample user 4" },
+      { "url": "https://images.pexels.com/photos/32721688/pexels-photo-32721688.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", "description": "Black and white portrait - assign to sample user 5" }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. Use standard HTML structure and Tailwind classes.",
+    "2. Integrate Shadcn primitives heavily (Card, Button, DropdownMenu, Avatar, Badge, Progress, Input, Dialog, etc.) but strip Vercel default styles if they conflict with these guidelines.",
+    "3. Use dnd-kit or @hello-pangea/dnd for the Kanban drag-and-drop mechanics. Make sure the 'grab' cursor is used on draggable elements and 'grabbing' on active drag.",
+    "4. Implement a light/dark mode toggle using standard Tailwind dark mode (class strategy) and save preference.",
+    "5. For the logo, construct a purely typographic + SVG icon logo (e.g., Lucide's LayoutDashboard or CheckSquare paired with the 'ProdiFY' text in Outfit font).",
+    "6. Make sure to implement functional Search/Filter bars in the header to filter tasks by title/priority.",
+    "7. Add deadline tracking visuals: if overdue, use the red accent; if near, use the yellow accent.",
+    "8. MANDATORY: Include 'data-testid' on ALL interactive elements as instructed."
+  ]
+}
